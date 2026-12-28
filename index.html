@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Reels Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#090b12;color:white;
+font-family:Arial,sans-serif;padding:22px;
+}
+header{text-align:center;margin:25px 0 35px}
+header h1{font-size:29px;color:#a78bfa}
+header p{color:#999}
+.card{
+background:#151824;border:1px solid #292e40;
+padding:20px;border-radius:18px;margin-bottom:18px;
+}
+label{display:block;margin-bottom:10px;font-weight:bold}
+textarea,select{
+width:100%;padding:14px;border-radius:10px;
+background:#0c101a;color:white;
+border:1px solid #34394d;font-size:15px;
+}
+textarea{height:115px;resize:vertical}
+button{
+width:100%;padding:16px;border:0;border-radius:12px;
+background:linear-gradient(90deg,#7c3aed,#4f46e5);
+color:white;font-weight:bold;font-size:16px;
+margin-top:15px;cursor:pointer;
+}
+button:disabled{opacity:.6}
+.status{color:#a78bfa;margin-top:15px}
+.small{color:#999;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 AI REELS STUDIO</h1>
+<p>Sua fábrica de vídeos com inteligência artificial</p>
+</header>
+
+<div class="card">
+<h2>✨ Criar nova história</h2>
+<label>Sua ideia</label>
+<textarea id="idea" placeholder="Ex: Murilo foi ao médico e descobriu que era um alienígena..."></textarea>
+
+<label style="margin-top:18px">Estilo do vídeo</label>
+<select id="style">
+<option>Animação 3D</option>
+<option>Cartoon cinematográfico</option>
+<option>Realista</option>
+</select>
+
+<label style="margin-top:18px">Duração</label>
+<select id="duration">
+<option>IA escolhe a duração ideal</option>
+<option>30 segundos</option>
+<option>60 segundos</option>
+<option>90 segundos</option>
+</select>
+
+<button onclick="createStory()">✨ CRIAR MEU VÍDEO</button>
+<div class="status" id="status"></div>
+</div>
+
+<div class="card">
+<h2>📽️ Minha produção</h2>
+<p id="result" class="small">
+Suas histórias criadas aparecerão aqui.
+</p>
+</div>
+
+<div class="card">
+<h3>🤖 Recursos do estúdio</h3>
+<p class="small">
+✓ Roteiros com IA<br>
+✓ Personagens novos por história<br>
+✓ Cenas animadas<br>
+✓ Vozes automáticas<br>
+✓ Legendas sincronizadas<br>
+✓ Vídeos verticais 9:16
+</p>
+<p class="small">As integrações de geração serão adicionadas nas próximas etapas.</p>
+</div>
+
+<script>
+function createStory(){
+const idea=document.getElementById("idea").value.trim();
+const status=document.getElementById("status");
+const result=document.getElementById("result");
+
+if(!idea){
+status.textContent="⚠️ Escreva uma ideia primeiro!";
+return;
+}
+
+status.textContent="✅ Ideia recebida! O painel está funcionando.";
+result.innerHTML="<b>Nova história:</b><br>"+
+idea.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+
+"<br><br>Estilo: "+document.getElementById("style").value+
+"<br>Duração: "+document.getElementById("duration").value+
+"<br><br><span style='color:#a78bfa'>Próxima etapa: conectar os geradores de IA.</span>";
+}
+</script>
+</body>
+</html>
